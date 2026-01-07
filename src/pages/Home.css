@@ -3,47 +3,67 @@
 }
 
 .hero {
-  background: linear-gradient(135deg, var(--guindo) 0%, var(--guindo-light) 100%);
+  position: relative; /* Needed for the pseudo-element overlay */
+  z-index: 1; /* Ensure hero content is above the overlay */
+  background: url('../../public/images/fondo.png') no-repeat center center/cover;
   color: var(--white);
-  padding: 120px 20px;
+  padding: 150px 30px; /* Slightly more vertical padding for a grander feel */
   text-align: center;
-  min-height: 500px;
+  min-height: 600px; /* Increase min-height for a more prominent hero section */
   display: flex;
   align-items: center;
   justify-content: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Add text shadow for better readability */
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* Subtle dark overlay */
+  z-index: -1; /* Place overlay behind content */
+}
+
+.hero-content {
+  max-width: 900px; /* Limit text width for better readability on large screens */
+  margin: 0 auto; /* Center the content */
 }
 
 .hero-content h1 {
-  font-size: 56px;
-  margin-bottom: 20px;
+  font-size: 4.5em; /* Larger, more impactful heading */
+  margin-bottom: 25px; /* More space below heading */
   font-weight: 700;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  line-height: 1.1; /* Improved line height for large text */
 }
 
 .hero-content p {
-  font-size: 24px;
-  margin-bottom: 40px;
-  opacity: 0.95;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  font-size: 1.5em; /* Slightly larger paragraph text */
+  margin-bottom: 50px; /* More space below paragraph */
+  opacity: 0.9;
+  line-height: 1.5; /* Improved line height */
 }
 
 .hero-buttons {
   display: flex;
-  gap: 20px;
+  gap: 25px; /* Increase gap between buttons */
   justify-content: center;
   flex-wrap: wrap;
 }
 
 .btn {
-  padding: 15px 40px;
-  font-size: 16px;
+  padding: 16px 45px; /* Slightly larger buttons */
+  font-size: 1.1em; /* Slightly larger font */
   font-weight: 600;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px; /* Slightly more rounded corners */
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease;
   display: inline-block;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for all buttons */
 }
 
 .btn-primary {
@@ -53,8 +73,8 @@
 
 .btn-primary:hover {
   background-color: #f0f0f0;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px); /* More pronounced lift effect */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
 }
 
 .btn-secondary {
@@ -66,12 +86,14 @@
 .btn-secondary:hover {
   background-color: var(--white);
   color: var(--guindo);
-  transform: translateY(-2px);
+  transform: translateY(-3px); /* More pronounced lift effect */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
 }
 
 .btn-large {
-  padding: 18px 50px;
-  font-size: 18px;
+  padding: 20px 60px; /* Larger padding for large buttons */
+  font-size: 1.2em; /* Larger font for large buttons */
+  border-radius: 10px; /* More rounded corners for large buttons */
 }
 
 .container {
@@ -82,7 +104,7 @@
 
 .mission-vision {
   padding: 80px 20px;
-  background-color: var(--light-gray);
+  background-color: var(--white);
 }
 
 .mission-vision .container {
@@ -91,12 +113,18 @@
   gap: 40px;
 }
 
-.card {
+.card, .value-card, .program-card {
   background: var(--white);
-  padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  border-top: 5px solid var(--guindo);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.card:hover, .value-card:hover, .program-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .card h2 {
@@ -113,7 +141,7 @@
 
 .values {
   padding: 80px 20px;
-  background-color: var(--white);
+  background-color: var(--light-gray);
 }
 
 .values h2 {
@@ -131,17 +159,6 @@
 
 .value-card {
   text-align: center;
-  padding: 30px;
-  background: linear-gradient(135deg, rgba(107, 27, 71, 0.05) 0%, rgba(107, 27, 71, 0.1) 100%);
-  border-radius: 10px;
-  border: 2px solid var(--border-color);
-  transition: all 0.3s ease;
-}
-
-.value-card:hover {
-  border-color: var(--guindo);
-  box-shadow: 0 5px 20px rgba(107, 27, 71, 0.15);
-  transform: translateY(-5px);
 }
 
 .value-card h3 {
@@ -158,7 +175,7 @@
 
 .programs {
   padding: 80px 20px;
-  background-color: var(--light-gray);
+  background-color: var(--white);
 }
 
 .programs h2 {
@@ -172,19 +189,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
-}
-
-.program-card {
-  background: var(--white);
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.program-card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  transform: translateY(-5px);
 }
 
 .program-card h3 {
@@ -212,7 +216,7 @@
 }
 
 .statistics {
-  background: linear-gradient(135deg, var(--guindo) 0%, var(--guindo-light) 100%);
+  background: var(--guindo-dark);
   padding: 60px 20px;
   color: var(--white);
 }

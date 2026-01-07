@@ -1,18 +1,17 @@
 import React from 'react';
 import './Footer.css';
+import { SITE_CONFIG } from '../config';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
+  const { description, contact, social, name } = SITE_CONFIG;
 
   return (
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-section">
           <h3>Acerca de nosotros</h3>
-          <p>
-            Somos una institución educativa comprometida con la excelencia académica
-            y el desarrollo integral de nuestros estudiantes.
-          </p>
+          <p>{description}</p>
         </div>
         
         <div className="footer-section">
@@ -27,24 +26,24 @@ function Footer() {
         
         <div className="footer-section">
           <h3>Contacto</h3>
-          <p>📍 Dirección: Avenida Principal 123</p>
-          <p>📞 Teléfono: +1 (555) 123-4567</p>
-          <p>📧 Email: info@colegio.edu</p>
+          <p>📍 Dirección: {contact.address}</p>
+          <p>📞 Teléfono: {contact.phone}</p>
+          <p>📧 Email: {contact.email}</p>
         </div>
         
         <div className="footer-section">
           <h3>Síguenos</h3>
           <div className="social-links">
-            <a href="#facebook" className="social-link">Facebook</a>
-            <a href="#twitter" className="social-link">Twitter</a>
-            <a href="#instagram" className="social-link">Instagram</a>
-            <a href="#linkedin" className="social-link">LinkedIn</a>
+            <a href={social.facebook} className="social-link" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href={social.twitter} className="social-link" target="_blank" rel="noopener noreferrer">Twitter</a>
+            <a href={social.instagram} className="social-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={social.linkedin} className="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
       </div>
       
       <div className="footer-bottom">
-        <p>&copy; {currentYear} Colegio. Todos los derechos reservados.</p>
+        <p>&copy; {currentYear} {name}. Todos los derechos reservados.</p>
       </div>
     </footer>
   );

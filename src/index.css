@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -5,9 +7,13 @@
 }
 
 body {
-  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background-color: #f8f9fa;
+  font-family: 'Lato', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   color: #333;
+  background-color: var(--light-gray); /* Fallback */
+
+  /* New Self-Contained SVG Background */
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3cdefs%3e%3cradialGradient id='g1' cx='0%25' cy='0%25' r='100%25'%3e%3cstop offset='0%25' style='stop-color: hsla(330, 70%25, 90%25, 0.8);' /%3e%3cstop offset='100%25' style='stop-color: transparent;' /%3e%3c/radialGradient%3e%3cradialGradient id='g2' cx='100%25' cy='100%25' r='75%25'%3e%3cstop offset='0%25' style='stop-color: hsla(280, 70%25, 90%25, 0.8);' /%3e%3cstop offset='100%25' style='stop-color: transparent;' /%3e%3c/radialGradient%3e%3c/defs%3e%3crect width='100%25' height='100%25' fill='url(%23g1)'/%3e%3crect width='100%25' height='100%25' fill='url(%23g2)'/%3e%3c/svg%3e");
+  background-attachment: fixed;
 }
 
 :root {
@@ -49,4 +55,3 @@ body {
 
 /* Image and media subtle reveal */
 img, .staff-avatar, .timeline-marker { will-change: transform, opacity; transition: transform var(--motion-duration) var(--easing-default), opacity var(--motion-duration) var(--easing-default); }
-

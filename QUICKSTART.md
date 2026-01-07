@@ -51,6 +51,28 @@ En `/src/index.css`, modifica:
 ### 3. Actualizar Contenido
 Cada página está en `/src/pages/` - simplemente edita el contenido del componente.
 
+## Configuración de la API de Gemini
+
+Parece que la aplicación intenta comunicarse con la API de Gemini. Si estás experimentando el error "Failed to call the Gemini API", es probable que necesites configurar tu clave de API.
+
+1.  **Obtén tu Clave de API de Gemini:** Visita el sitio web de Google AI Studio (o la plataforma donde gestionas tus claves de Gemini) y genera una nueva clave de API.
+2.  **Configura la Clave en el Archivo `.env`:**
+    Hemos creado un archivo `.env` en la raíz de tu proyecto. Ábrelo y reemplaza `YOUR_GEMINI_API_KEY_HERE` con tu clave de API real:
+    ```
+    REACT_APP_GEMINI_API_KEY=tu_clave_api_de_gemini_aqui
+    ```
+    **Importante:** No cometas el archivo `.env` a tu repositorio de Git, ya que contiene información sensible. `.gitignore` ya está configurado para ignorarlo.
+3.  **Reinicia el Servidor de Desarrollo:** Después de guardar el archivo `.env`, deberás reiniciar tu servidor de desarrollo (`npm start`) para que los cambios en las variables de entorno surtan efecto.
+
+## Solución de Problemas de Recursos (Imágenes)
+
+Hemos detectado que la imagen `hero-background.jpg` referenciada en `src/pages/Home.css` no se encontraba en el proyecto. Para permitir que la aplicación se construya y funcione, hemos creado una imagen de marcador de posición vacía en `public/images/hero-background.jpg`.
+
+**Pasos Siguientes:**
+
+1.  **Reemplaza la Imagen:** Deberás reemplazar `public/images/hero-background.jpg` con tu imagen real. Asegúrate de que la imagen sea un archivo JPEG válido.
+2.  **Verifica el Nombre y la Extensión:** Si tu imagen tiene un nombre o extensión diferente (por ejemplo, `hero-background.png`), deberás actualizar la referencia en `src/pages/Home.css` en consecuencia.
+
 ## Comandos Útiles
 
 ```bash

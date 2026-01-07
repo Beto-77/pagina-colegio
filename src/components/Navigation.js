@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Navigation.css';
+import { SITE_CONFIG } from '../config';
 
 
 function Navigation() {
@@ -19,7 +20,7 @@ function Navigation() {
       <div className="nav-container">
         <Link to="/" className="nav-logo" onClick={closeMenu}>
           <span className="logo-icon">🎓</span>
-          C.E.A. III
+          {SITE_CONFIG.shortName}
         </Link>
         
         <button className="hamburger" onClick={toggleMenu}>
