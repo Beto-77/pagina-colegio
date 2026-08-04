@@ -163,3 +163,99 @@ function PersonalAdministrativo() {
 }
 
 export default PersonalAdministrativo;
+
+const styles = `
+  .intro-section {
+    background: var(--light-gray);
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 50px;
+    border-left: 5px solid var(--guindo);
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+  }
+
+  .departments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+
+  .dept-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--guindo);
+    transition: all 0.3s ease;
+  }
+
+  .dept-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .dept-card h3 {
+    color: var(--guindo);
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+
+  .dept-card p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .dept-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .dept-card ul li {
+    color: #555;
+    font-size: 13px;
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .dept-card ul li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--guindo);
+    font-weight: bold;
+  }
+
+  .policies-list {
+    display: grid;
+    gap: 25px;
+  }
+
+  .policy-item {
+    background: var(--light-gray);
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid var(--guindo);
+  }
+
+  .policy-item h3 {
+    color: var(--guindo);
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  .policy-item p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+`;
+const styleSheet = document.createElement("style");
+styleSheet.type = "text/css";
+styleSheet.innerText = styles;
+document.head.appendChild(styleSheet);
